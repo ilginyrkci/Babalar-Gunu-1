@@ -1,13 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- Data: Memories & Stars ---
     const memories = [
-        { id: 1, title: 'Kumsalda Yürüyüş', message: 'Küçük ellerimle senin büyük ellerini tuttuğum o gün... Hayattaki en güvenli yerin senin yanın olduğunu ilk o zaman hissetmiştim.', image: 'images/memory1.png', size: 18, color: 'var(--star-white)', x: 20, y: 30 },
-        { id: 2, title: 'İlk Bisiklet', message: 'Düşmekten çok korkuyordum ama arkamda olduğunu bilmek bana cesaret verdi. Bana her zaman kendi kanatlarımla uçmayı öğrettin.', image: 'images/memory2.png', size: 22, color: 'var(--star-yellow)', x: 75, y: 25 },
-        { id: 3, title: 'Masal Geceleri', message: 'Her gece uyumadan önce okuduğun o masallar, hayal dünyamı inşa etti. Kendi hayatımın kahramanı olmayı senden öğrendim.', image: 'images/memory3.png', size: 16, color: 'var(--star-blue)', x: 15, y: 70 },
-        { id: 4, title: 'Sessiz Sabahlar', message: 'Hiçbir şey konuşmadan sadece yan yana oturmanın bile ne kadar değerli olduğunu o sessiz sabah saatlerinde anladım.', image: 'images/memory4.png', size: 25, color: 'var(--star-white)', x: 85, y: 65 },
-        { id: 5, title: 'Bahçedeki Kahkahalar', message: 'Beni gökyüzüne kaldırdığında dünyadaki her şeyi yapabileceğime inandım. Gülüşün her zaman en büyük motivasyonum oldu.', image: 'images/memory5.png', size: 19, color: 'var(--star-yellow)', x: 45, y: 15 },
-        { id: 6, title: 'Mutfak Maceraları', message: 'Belki harika aşçılar değildik ama birlikte geçirdiğimiz o zamanın tadı hiçbir yemekte yoktu.', image: 'images/memory6.png', size: 20, color: 'var(--star-blue)', x: 30, y: 85 },
-        { id: 7, title: 'Yorgun Omuzlar', message: 'Dünyanın en rahat yatağı her zaman senin omuzlarındı. Beni ne kadar yük olarak görmediğini şimdi daha iyi anlıyorum.', image: 'images/memory7.png', size: 24, color: 'var(--star-white)', x: 65, y: 80 }
+        { id: 1, title: 'Birlikte İlk Adımlar', message: 'Hayata attığım ilk adımlarda ellerimden tuttuğun gibi, her zorlukta yanımda oldun.', image: 'images/Baba-1.jpg', size: 18, color: 'var(--star-white)', x: 20, y: 30 },
+        { id: 2, title: 'Doğa Yürüyüşleri', message: 'Ormanda kaybolmaktan hiç korkmadım, çünkü en iyi rehberim sendin.', image: 'images/Baba-2.jpg', size: 22, color: 'var(--star-yellow)', x: 75, y: 25 },
+        { id: 3, title: 'Unutulmaz Tatiller', message: 'Yaz tatillerinin en güzel yanı, seninle denizde dalgalarla boğuşmaktı.', image: 'images/Baba-3.jpg', size: 16, color: 'var(--star-blue)', x: 15, y: 70 },
+        { id: 4, title: 'Oyun Arkadaşım', message: 'Sadece bir baba değil, aynı zamanda en eğlenceli oyun arkadaşımdın.', image: 'images/Baba-4.jpg', size: 25, color: 'var(--star-white)', x: 85, y: 65 },
+        { id: 5, title: 'Mezuniyet Heyecanı', message: 'Başarılarımdaki en büyük pay, senin bana olan sonsuz inancındır.', image: 'images/Baba-5.jpg', size: 19, color: 'var(--star-yellow)', x: 45, y: 15 },
+        { id: 6, title: 'Baba Öğütleri', message: 'Hayata dair verdiğin her öğüt, yolumu aydınlatan birer yıldız oldu.', image: 'images/Baba-6.jpg', size: 20, color: 'var(--star-blue)', x: 30, y: 85 },
+        { id: 7, title: 'Aile Kahvaltıları', message: 'Pazar sabahlarının neşesi, senin hazırladığın o güzel kahvaltılarla başlardı.', image: 'images/Baba-7.jpg', size: 24, color: 'var(--star-white)', x: 65, y: 80 },
+        { id: 8, title: 'Sonsuz Sevgi', message: 'Bana gösterdiğin karşılıksız sevgi, kalbimdeki en değerli hazinedir.', image: 'images/Baba-8.jpg', size: 21, color: 'var(--star-yellow)', x: 50, y: 50 }
     ];
 
     // --- DOM Elements ---
