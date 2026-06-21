@@ -26,41 +26,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalMessage = document.getElementById('modal-message');
     const musicToggle = document.getElementById('music-toggle');
 
+    const bgMusic = document.getElementById('bg-music');
     let isMusicPlaying = false;
-    let ytPlayer;
-
-    window.onYouTubeIframeAPIReady = function() {
-        ytPlayer = new YT.Player('youtube-player', {
-            height: '0',
-            width: '0',
-            videoId: 'DvIB2caNEwE',
-            playerVars: {
-                'autoplay': 0,
-                'loop': 1,
-                'playlist': 'DvIB2caNEwE'
-            },
-            events: {
-                'onStateChange': function(event) {
-                    if (event.data === YT.PlayerState.PLAYING) {
-                        isMusicPlaying = true;
-                        musicToggle.classList.remove('paused');
-                    } else {
-                        isMusicPlaying = false;
-                        musicToggle.classList.add('paused');
-                    }
-                }
-            }
-        });
-    };
-
-    const tag = document.createElement('script');
-    tag.src = "https://www.youtube.com/iframe_api";
-    const firstScriptTag = document.getElementsByTagName('script')[0] || document.head.appendChild(document.createElement('script'));
-    if(firstScriptTag.parentNode) {
-        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-    } else {
-        document.head.appendChild(tag);
-    }
+    
+    // Set initial paused state for the icon
+    musicToggle.classList.add('paused');
 
     // --- Initialize ---
     initBackgroundStars();
@@ -87,8 +57,13 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(drawConstellations, 1000); // Draw lines after map is visible
             
             // Try to play music if user interacted
-            if(ytPlayer && typeof ytPlayer.playVideo === 'function' && !isMusicPlaying) {
-                 ytPlayer.playVideo();
+            if (bgMusic && !isMusicPlaying) {
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    musicToggle.classList.remove('paused');
+                }).catch(e => {
+                    console.log("Audio autoplay prevented by browser:", e);
+                });
             }
         }, 1500);
     }
@@ -206,12 +181,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function toggleMusic() {
-        if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
+        if (!bgMusic) return;
 
         if (isMusicPlaying) {
-            ytPlayer.pauseVideo();
+            bgMusic.pause();
+            isMusicPlaying = false;
+            musicToggle.classList.add('paused');
         } else {
-            ytPlayer.playVideo();
+            bgMusic.play().then(() => {
+                isMusicPlaying = true;
+                musicToggle.classList.remove('paused');
+            }).catch(e => console.log("Audio play failed:", e));
         }
     }
 });
