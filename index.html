@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yıldız Haritası — Babalar Günü</title>
+    <meta name="description"
+        content="Babalar Günü için özel yıldız haritası. Her yıldız bir anı, her ışık bir teşekkür.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&family=Dancing+Script:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Loading / Intro Screen -->
+    <div id="intro-screen" class="intro-screen">
+        <div class="intro-content">
+            <div class="intro-icon">🌟</div>
+            <h2 class="intro-subtitle">Gökyüzüne Bak</h2>
+            <p class="intro-text">Her yıldız sana ait bir anı taşıyor...</p>
+            <button id="enter-btn" class="enter-btn">Yıldızları Keşfet</button>
+        </div>
+    </div>
+
+    <!-- Main Star Map -->
+    <div id="star-map" class="star-map hidden">
+
+        <!-- Background Stars (small decorative) -->
+        <canvas id="bg-stars"></canvas>
+
+        <!-- Shooting stars -->
+        <div class="shooting-star-container">
+            <div class="shooting-star"></div>
+            <div class="shooting-star delay-2"></div>
+            <div class="shooting-star delay-3"></div>
+        </div>
+
+        <!-- Nebula glows -->
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+        <div class="nebula nebula-3"></div>
+
+        <!-- Center Message -->
+        <div id="center-message" class="center-message">
+            <div class="center-glow"></div>
+            <h1 class="center-title">İyi ki benim babamsın.</h1>
+            <p class="center-date">Babalar Günü · 2025</p>
+        </div>
+
+        <!-- Interactive Stars -->
+        <div id="stars-container" class="stars-container"></div>
+
+        <!-- Constellation lines -->
+        <svg id="constellation-svg" class="constellation-svg"></svg>
+
+        <!-- Hint -->
+        <div id="hint" class="hint">
+            <span class="hint-icon">✨</span> Parlayan yıldızlara tıkla
+        </div>
+
+    </div>
+
+    <!-- Modal for Memory -->
+    <div id="memory-modal" class="memory-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content" id="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-image-container">
+                <img id="modal-image" class="modal-image" src="" alt="Anı fotoğrafı">
+            </div>
+            <div class="modal-text-container">
+                <h3 id="modal-title" class="modal-title"></h3>
+                <p id="modal-message" class="modal-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music toggle -->
+    <button id="music-toggle" class="music-toggle" title="Müzik Aç/Kapat">
+        <span class="music-icon">🎵</span>
+        <span class="music-bars">
+            <span></span><span></span><span></span>
+        </span>
+    </button>
+
+    <div id="youtube-player" style="display:none;"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>

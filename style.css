@@ -1,0 +1,592 @@
+:root {
+    --space-dark: #0b0e14;
+    --space-light: #161a29;
+    --star-glow: rgba(255, 240, 200, 0.8);
+    --star-blue: #a3c2ff;
+    --star-yellow: #ffe6a3;
+    --star-white: #ffffff;
+    --gold: #d4af37;
+    --text-light: #e0e6ed;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-hand: 'Dancing Script', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--space-dark);
+    color: var(--text-light);
+    font-family: var(--font-body);
+}
+
+/* -------------------
+   Intro Screen
+-------------------- */
+.intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, var(--space-light) 0%, var(--space-dark) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 1.5s ease-in-out, visibility 1.5s;
+}
+
+.intro-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.intro-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    animation: floatUp 2s ease-out;
+}
+
+.intro-icon {
+    font-size: 3rem;
+    animation: pulse 3s infinite;
+}
+
+.intro-subtitle {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: var(--text-light);
+}
+
+.intro-text {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    max-width: 300px;
+    line-height: 1.6;
+}
+
+.enter-btn {
+    margin-top: 2rem;
+    padding: 1rem 2.5rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+}
+
+.enter-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+    transition: all 0.4s ease;
+}
+
+.enter-btn:hover {
+    background: rgba(212, 175, 55, 0.1);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.enter-btn:hover::before {
+    left: 100%;
+    transition: all 0.6s ease;
+}
+
+/* -------------------
+   Star Map Layout
+-------------------- */
+.star-map {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+}
+
+.star-map.visible {
+    opacity: 1;
+}
+
+#bg-stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+.constellation-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* -------------------
+   Nebulas & Effects
+-------------------- */
+.nebula {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 2;
+    opacity: 0.4;
+    animation: drift 20s infinite alternate ease-in-out;
+}
+
+.nebula-1 {
+    width: 40vw;
+    height: 40vw;
+    background: rgba(43, 60, 110, 0.6);
+    top: -10%;
+    left: -10%;
+}
+
+.nebula-2 {
+    width: 30vw;
+    height: 50vw;
+    background: rgba(60, 30, 80, 0.5);
+    bottom: -10%;
+    right: -10%;
+    animation-delay: -5s;
+}
+
+.nebula-3 {
+    width: 50vw;
+    height: 30vw;
+    background: rgba(20, 50, 70, 0.4);
+    top: 40%;
+    left: 30%;
+    animation-delay: -10s;
+}
+
+/* Shooting Stars */
+.shooting-star-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.shooting-star {
+    position: absolute;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+    animation: shoot 8s linear infinite;
+    opacity: 0;
+    transform: rotate(-45deg);
+}
+
+.shooting-star:nth-child(1) { top: 10%; left: 80%; }
+.shooting-star.delay-2 { top: 30%; left: 60%; animation-delay: 3s; animation-duration: 12s; }
+.shooting-star.delay-3 { top: 70%; left: 90%; animation-delay: 7s; animation-duration: 9s; }
+
+/* -------------------
+   Center Message
+-------------------- */
+.center-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.center-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    animation: breathe 4s infinite alternate;
+}
+
+.center-title {
+    font-family: var(--font-hand);
+    font-size: clamp(3rem, 6vw, 5rem);
+    color: var(--star-white);
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5), 0 0 30px rgba(212, 175, 55, 0.3);
+    white-space: nowrap;
+    margin-bottom: 0.5rem;
+}
+
+.center-date {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+    opacity: 0.8;
+    text-transform: uppercase;
+}
+
+/* -------------------
+   Interactive Stars
+-------------------- */
+.memory-star {
+    position: absolute;
+    border-radius: 50%;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.memory-star::after {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 10s linear infinite;
+    animation: rotateDash 10s linear infinite;
+}
+
+.memory-star:hover {
+    transform: translate(-50%, -50%) scale(1.5);
+    z-index: 20;
+}
+
+.memory-star:hover::after {
+    opacity: 1;
+}
+
+.star-core {
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px currentColor;
+    background-color: currentColor;
+    animation: twinkle random(3s, 5s) infinite alternate;
+}
+
+.star-label {
+    position: absolute;
+    top: 100%;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.7);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    background: rgba(0,0,0,0.5);
+    padding: 2px 8px;
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+}
+
+.memory-star:hover .star-label {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.star-visited {
+    color: var(--gold) !important;
+}
+
+.star-visited .star-core {
+    box-shadow: 0 0 15px 3px var(--gold);
+}
+
+/* -------------------
+   Modal
+-------------------- */
+.memory-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.memory-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 7, 10, 0.85);
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    position: relative;
+    width: 90%;
+    max-width: 800px;
+    background: rgba(20, 25, 40, 0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(212, 175, 55, 0.1);
+    transform: scale(0.95) translateY(20px);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.memory-modal.active .modal-content {
+    transform: scale(1) translateY(0);
+}
+
+@media (min-width: 768px) {
+    .modal-content {
+        flex-direction: row;
+        align-items: center;
+        padding: 3rem;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.3s;
+    z-index: 10;
+}
+
+.modal-close:hover {
+    color: var(--text-light);
+}
+
+.modal-image-container {
+    flex: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    position: relative;
+    aspect-ratio: 4/3;
+}
+
+.modal-image-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+    pointer-events: none;
+}
+
+.modal-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.modal-content:hover .modal-image {
+    transform: scale(1.03);
+}
+
+.modal-text-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.modal-title {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+
+.modal-message {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    font-style: italic;
+}
+
+/* -------------------
+   Hint & UI Elements
+-------------------- */
+.hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.5);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,0,0,0.3);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.05);
+    animation: fadeInOut 4s infinite;
+}
+
+.music-toggle {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 50;
+    transition: all 0.3s;
+    backdrop-filter: blur(5px);
+}
+
+.music-toggle:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.music-icon {
+    font-size: 1.2rem;
+    margin-right: -4px;
+}
+
+.music-bars {
+    display: flex;
+    gap: 2px;
+    height: 12px;
+    margin-left: 4px;
+    align-items: flex-end;
+}
+
+.music-bars span {
+    width: 2px;
+    background-color: var(--text-light);
+    border-radius: 1px;
+    animation: soundBars 1s infinite alternate;
+}
+
+.music-toggle.paused .music-bars span {
+    animation: none;
+    height: 2px !important;
+}
+
+.music-bars span:nth-child(1) { height: 60%; animation-delay: 0.1s; }
+.music-bars span:nth-child(2) { height: 100%; animation-delay: 0.3s; }
+.music-bars span:nth-child(3) { height: 40%; animation-delay: 0.5s; }
+
+/* -------------------
+   Animations
+-------------------- */
+@keyframes floatUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); }
+    50% { transform: scale(1.1); filter: drop-shadow(0 0 20px rgba(255,255,255,0.8)); }
+    100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); }
+}
+
+@keyframes drift {
+    from { transform: translate(0, 0) rotate(0deg); }
+    to { transform: translate(5%, 5%) rotate(5deg); }
+}
+
+@keyframes shoot {
+    0% { transform: translate(0, 0) rotate(-45deg); opacity: 1; }
+    20% { transform: translate(-300px, 300px) rotate(-45deg); opacity: 0; }
+    100% { transform: translate(-300px, 300px) rotate(-45deg); opacity: 0; }
+}
+
+@keyframes breathe {
+    from { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    to { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+}
+
+@keyframes twinkle {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+@keyframes rotateDash {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+}
+
+@keyframes soundBars {
+    0% { height: 20%; }
+    100% { height: 100%; }
+}
