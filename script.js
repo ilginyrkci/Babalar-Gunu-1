@@ -1,14 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- Data: Memories & Stars ---
     const memories = [
-        { id: 1, title: 'Birlikte İlk Adımlar', message: 'Hayata attığım ilk adımlarda ellerimden tuttuğun gibi, her zorlukta yanımda oldun.', image: 'images/Baba-1.jpg', size: 18, color: 'var(--star-white)', x: 20, y: 30 },
-        { id: 2, title: 'Doğa Yürüyüşleri', message: 'Ormanda kaybolmaktan hiç korkmadım, çünkü en iyi rehberim sendin.', image: 'images/Baba-2.jpg', size: 22, color: 'var(--star-yellow)', x: 75, y: 25 },
-        { id: 3, title: 'Unutulmaz Tatiller', message: 'Yaz tatillerinin en güzel yanı, seninle denizde dalgalarla boğuşmaktı.', image: 'images/Baba-3.jpg', size: 16, color: 'var(--star-blue)', x: 15, y: 70 },
-        { id: 4, title: 'Oyun Arkadaşım', message: 'Sadece bir baba değil, aynı zamanda en eğlenceli oyun arkadaşımdın.', image: 'images/Baba-4.jpg', size: 25, color: 'var(--star-white)', x: 85, y: 65 },
-        { id: 5, title: 'Mezuniyet Heyecanı', message: 'Başarılarımdaki en büyük pay, senin bana olan sonsuz inancındır.', image: 'images/Baba-5.jpg', size: 19, color: 'var(--star-yellow)', x: 45, y: 15 },
-        { id: 6, title: 'Baba Öğütleri', message: 'Hayata dair verdiğin her öğüt, yolumu aydınlatan birer yıldız oldu.', image: 'images/Baba-6.jpg', size: 20, color: 'var(--star-blue)', x: 30, y: 85 },
-        { id: 7, title: 'Aile Kahvaltıları', message: 'Pazar sabahlarının neşesi, senin hazırladığın o güzel kahvaltılarla başlardı.', image: 'images/Baba-7.jpg', size: 24, color: 'var(--star-white)', x: 65, y: 80 },
-        { id: 8, title: 'Sonsuz Sevgi', message: 'Bana gösterdiğin karşılıksız sevgi, kalbimdeki en değerli hazinedir.', image: 'images/Baba-8.jpg', size: 21, color: 'var(--star-yellow)', x: 50, y: 50 }
+        { id: 1, title: 'Şefkatli Kollar', message: 'Hayata attığım ilk adımlarda şefkatle sardığın gibi, her zorlukta yanımda oldun.', image: 'images/Baba-1.jpg', size: 18, color: 'var(--star-white)', x: 20, y: 30 },
+        { id: 2, title: 'Akşam Gezmeleri', message: 'Şehrin ışıkları altında seninle yürümek, bana her zaman güven verdi.', image: 'images/Baba-2.jpg', size: 22, color: 'var(--star-yellow)', x: 75, y: 25 },
+        { id: 3, title: 'Eğlenceli Geziler', message: 'Seninle gittiğimiz her yer, keşfedilmeyi bekleyen bir masal diyarı gibiydi.', image: 'images/Baba-3.jpg', size: 16, color: 'var(--star-blue)', x: 15, y: 70 },
+        { id: 4, title: 'Özel Günler', message: 'En mutlu anlarımda, o gururlu bakışını görmek dünyalara bedeldi.', image: 'images/Baba-4.jpg', size: 25, color: 'var(--star-white)', x: 85, y: 65 },
+        { id: 5, title: 'Keyifli Anlar', message: 'Birlikte içtiğimiz bir çay, paylaştığımız bir gülüş; işte gerçek mutluluk bu.', image: 'images/Baba-5.jpg', size: 19, color: 'var(--star-yellow)', x: 45, y: 15 },
+        { id: 6, title: 'Aile Sıcaklığı', message: 'Evimizin neşesi, senin sevginle paylaşılan anlarda ve gülümsemende saklı.', image: 'images/Baba-6.jpg', size: 20, color: 'var(--star-blue)', x: 30, y: 85 },
+        { id: 7, title: 'Birlikte Keşfetmek', message: 'Hayatın köprülerinden geçerken, senin kucağında olmak en büyük şansımdı.', image: 'images/Baba-7.jpg', size: 24, color: 'var(--star-white)', x: 65, y: 80 },
+        { id: 8, title: 'Huzur Sığınağım', message: 'Yanında hissettiğim o sonsuz güven ve huzur, kalbimdeki en değerli hazinedir.', image: 'images/Baba-8.jpg', size: 21, color: 'var(--star-yellow)', x: 50, y: 50 }
     ];
 
     // --- DOM Elements ---
@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const label = document.createElement('div');
             label.className = 'star-label';
-            label.textContent = `Anı ${index + 1}`;
+            label.textContent = mem.title;
 
             star.appendChild(core);
             star.appendChild(label);
